@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Puding Medisco Gen Z - Camilan Sehat Susu, Pisang Kepok & Kacang Hijau</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Fredoka untuk sentuhan ramah Gen Z -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        display: ['"Fredoka"', 'sans-serif'],
+                    },
+                    colors: {
+                        cream: {
+                            50: '#FFFDF9',
+                            100: '#FAF3E0',
+                            200: '#F3E5C8',
+                        },
+                        softpink: {
+                            50: '#FFF5F8',
+                            100: '#FCE4EC',
+                            200: '#F8BBD0',
+                            300: '#F48FB1',
+                            500: '#EC407A',
+                            700: '#C2185B',
+                            900: '#880E4F',
+                        },
+                        warmbrown: {
+                            700: '#5D4037',
+                            800: '#4E342E',
+                            900: '#3E2723',
+                        },
+                        darkplum: {
+                            800: '#2D1E26',
+                            900: '#1F141A',
+                            950: '#160D12',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Animasi mengambang halus untuk ilustrasi puding */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        .animate-float {
+            animation: float 4s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="bg-cream-50 text-warmbrown-900 dark:bg-darkplum-950 dark:text-cream-100 transition-colors duration-300 antialiased selection:bg-softpink-200 selection:text-softpink-900">
+
+                <!-- Brand Logo -->
+                <a href="#beranda" class="flex items-center gap-2.5 sm:gap-3 group focus:outline-none">
+                    <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-br from-cream-100 to-cream-200 dark:from-amber-900/50 dark:to-darkplum-800 flex items-center justify-center shadow-sm border border-cream-200 dark:border-amber-800/50 group-hover:scale-105 transition-transform shrink-0">
+                        <!-- Ikon Puding SVG Nuansa Cream -->
+                        <svg class="w-6 h-6 sm:w-7 sm:h-7 text-warmcocoa-800 dark:text-cream-100" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M8 26C8 27.1 8.9 28 10 28H26C27.1 28 28 27.1 28 26L25 14C24.6 12.2 23 11 21.2 11H14.8C13 11 11.4 12.2 11 14L8 26Z" fill="#FDE68A" fill-opacity="0.65"/>
+                            <path d="M10.5 16C12 17.5 14 17.5 15.5 16C17 14.5 19 14.5 20.5 16C22 17.5 24 17.5 25.5 16L24.8 13.5C24.4 12.1 23.1 11 21.6 11H14.4C12.9 11 11.6 12.1 11.2 13.5L10.5 16Z" fill="#FFFDF7"/>
+                            <circle cx="18" cy="8.5" r="2.5" fill="#F59E0B" fill-opacity="0.7"/>
+                            <path d="M6 28.5H30" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="font-display font-bold text-base sm:text-xl tracking-tight text-softpink-900 dark:text-softpink-200 block leading-tight">
+                            Puding Medisco Gen Z
+                        </span>
+                        <span class="text-[11px] sm:text-xs font-semibold text-softpink-700 dark:text-softpink-300 tracking-wide">
+                            Camilan UMKM Bergizi
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Menu Desktop -->
+                <nav class="hidden md:flex items-center gap-8 font-medium text-sm">
+                    <a href="#keunggulan" class="hover:text-softpink-700 dark:hover:text-softpink-300 transition-colors">Keunggulan Gizi</a>
+                    <a href="#ukuran-harga" class="hover:text-softpink-700 dark:hover:text-softpink-300 transition-colors">Ukuran & Harga</a>
+                    <a href="#testimoni" class="hover:text-softpink-700 dark:hover:text-softpink-300 transition-colors">Kata Mereka</a>
+                </nav>
+
+                <!-- Aksi Kanan: Toggle Dark Mode & Tombol Pesan -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <!-- Tombol Toggle Mode Gelap -->
+                    <button id="theme-toggle" type="button" aria-label="Ganti Mode Gelap" class="p-2.5 rounded-2xl bg-softpink-100 hover:bg-softpink-200 dark:bg-darkplum-800 dark:hover:bg-softpink-900/50 text-softpink-900 dark:text-softpink-200 transition-all shadow-sm">
+                        <!-- Ikon Matahari (tampil saat dark mode) -->
+                        <svg id="theme-toggle-light-icon" class="hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd" clip-rule="evenodd"></path>
+                        </svg>
+                        <!-- Ikon Bulan (tampil saat light mode) -->
+                        <svg id="theme-toggle-dark-icon" class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path>
+                        </svg>
+                    </button>
+
+                    <!-- Tombol Pesan Cepat -->
+                    <button onclick="openOrderModal('Reguler Cup')" class="px-4 sm:px-5 py-2.5 rounded-2xl bg-softpink-700 hover:bg-softpink-900 dark:bg-softpink-500 dark:hover:bg-softpink-700 text-white font-semibold text-sm shadow-md shadow-softpink-500/20 transition-all active:scale-95">
+                        Pesan
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ================= 2. HERO SECTION ================= -->
+    <section class="relative overflow-hidden pt-8 pb-16 sm:pt-14 sm:pb-24">
+        <!-- Dekorasi Latar Lembut -->
+        <div class="absolute -top-24 -left-24 w-80 h-80 bg-softpink-200/40 dark:bg-softpink-900/20 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute top-1/2 -right-24 w-96 h-96 bg-cream-200/60 dark:bg-softpink-700/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                
+                <!-- Kolom Teks & Countdown (Kiri) -->
+                <div class="lg:col-span-7 text-center lg:text-left space-y-6">
+                    <!-- Badge UMKM Sehat -->
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-softpink-100 dark:bg-darkplum-800 border border-softpink-200 dark:border-softpink-800 text-softpink-900 dark:text-softpink-200 text-xs sm:text-sm font-semibold">
+                        <span class="w-2 h-2 rounded-full bg-softpink-500 animate-ping"></span>
+                        Camilan UMKM Lokal • Tinggi Gizi & Serat
+                    </div>
+
+                    <h1 class="font-display text-3xl sm:text-5xl lg:text-[3.25rem] font-bold leading-tight text-warmbrown-900 dark:text-cream-50">
+                        Ngemil Creamy Ala Gen Z, <span class="text-softpink-700 dark:text-softpink-300">Bantu Cegah Stunting</span> Si Kecil!
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-warmbrown-700 dark:text-cream-200/90 leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                        Perpaduan lembut <strong>Susu Formula Medisco</strong> tinggi energi, manis alami <strong>Pisang Kepok</strong>, dan <strong>Kacang Hijau</strong> kaya serat. Solusi camilan sehat untuk bantu kejar tumbuh kembang anak kurang gizi sekaligus teman santai yang enak dan mengenyangkan!
+                    </p>
+
+                    <!-- Kotak Hitung Mundur Promo 2 Hari -->
+                    <div class="p-4 sm:p-5 rounded-3xl bg-cream-100/90 dark:bg-darkplum-800/90 border border-softpink-200 dark:border-softpink-900/60 max-w-md mx-auto lg:mx-0 shadow-sm">
+                        <div class="flex items-center justify-between mb-2.5">
+                            <span class="text-xs font-bold uppercase tracking-wider text-softpink-700 dark:text-softpink-300 flex items-center gap-1.5">
+                                🎉 Promo Bundling Spesial Berakhir Dalam:
+                            </span>
+                        </div>
+                        <div class="grid grid-cols-4 gap-2 sm:gap-3 text-center">
+                            <div class="bg-cream-50 dark:bg-darkplum-900 rounded-2xl py-2 px-1 border border-softpink-100 dark:border-softpink-900/40">
+                                <span id="cd-days" class="font-display text-xl sm:text-2xl font-bold text-softpink-900 dark:text-softpink-200 block">01</span>
+                                <span class="text-[11px] font-medium text-warmbrown-700 dark:text-cream-200/70">Hari</span>
+                            </div>
+                            <div class="bg-cream-50 dark:bg-darkplum-900 rounded-2xl py-2 px-1 border border-softpink-100 dark:border-softpink-900/40">
+                                <span id="cd-hours" class="font-display text-xl sm:text-2xl font-bold text-softpink-900 dark:text-softpink-200 block">23</span>
+                                <span class="text-[11px] font-medium text-warmbrown-700 dark:text-cream-200/70">Jam</span>
+                            </div>
+                            <div class="bg-cream-50 dark:bg-darkplum-900 rounded-2xl py-2 px-1 border border-softpink-100 dark:border-softpink-900/40">
+                                <span id="cd-minutes" class="font-display text-xl sm:text-2xl font-bold text-softpink-900 dark:text-softpink-200 block">59</span>
+                                <span class="text-[11px] font-medium text-warmbrown-700 dark:text-cream-200/70">Menit</span>
+                            </div>
+                            <div class="bg-cream-50 dark:bg-darkplum-900 rounded-2xl py-2 px-1 border border-softpink-100 dark:border-softpink-900/40">
+                                <span id="cd-seconds" class="font-display text-xl sm:text-2xl font-bold text-softpink-700 dark:text-softpink-300 block">59</span>
+                                <span class="text-[11px] font-medium text-warmbrown-700 dark:text-cream-200/70">Detik</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tombol CTA Utama -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 pt-2">
+                        <button onclick="openOrderModal('Reguler Cup')" class="w-full sm:w-auto px-8 py-4 rounded-3xl bg-softpink-700 hover:bg-softpink-900 dark:bg-softpink-500 dark:hover:bg-softpink-700 text-white font-bold text-base sm:text-lg shadow-lg shadow-softpink-500/30 hover:shadow-xl transition-all transform hover:-translate-y-0.5 active:scale-95 flex items-center justify-center gap-2.5">
+                            <span>Pesan Sekarang</span>
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                            </svg>
+                        </button>
+                <!-- Kolom Kanan: Kartu Visual Produk Puding -->
+                <div class="lg:col-span-5 flex justify-center">
+                    <div class="w-full max-w-sm sm:max-w-md rounded-[28px] bg-gradient-to-b from-softpink-100 to-cream-100 dark:from-darkplum-800 dark:to-darkplum-900 p-6 sm:p-8 border-2 border-softpink-200 dark:border-softpink-900/60 shadow-xl animate-float">
+                        <!-- Ilustrasi SVG Puding Nuansa Cream Lembut (Susu, Pisang Kepok & Kacang Hijau) -->
+                        <svg viewBox="0 0 320 280" class="w-full h-auto drop-shadow-sm" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustrasi Puding Medisco Gen Z berwarna cream lembut">
+                            <defs>
+                                <linearGradient id="creamBodyGrad" x1="160" y1="84" x2="160" y2="243" gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" stop-color="#FFFDF7"/>
+                                    <stop offset="52%" stop-color="#FEF3C7"/>
+                                    <stop offset="100%" stop-color="#F5E6C4"/>
+                                </linearGradient>
+                                <linearGradient id="creamVlaGrad" x1="160" y1="84" x2="160" y2="126" gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" stop-color="#FFFBEB"/>
+                                    <stop offset="100%" stop-color="#FDE68A"/>
+                                </linearGradient>
+                            </defs>
+
+                            <!-- Piring Saji Nuansa Cream Hangat -->
+                            <ellipse cx="160" cy="242" rx="122" ry="20" fill="#F3E5D0" fill-opacity="0.85"/>
+                            <ellipse cx="160" cy="238" rx="106" ry="15" fill="#FFFDF7"/>
+                            
+                            <!-- Badan Puding Utama: Nuansa Cream Lembut Natural -->
+                            <path d="M74 232C74 238 111 243 160 243C209 243 246 238 246 232L218 102C215 91 206 84 195 84H125C114 84 105 91 102 102L74 232Z" fill="url(#creamBodyGrad)"/>
+
+                            <!-- Garis Gradasi Lembut Antar Lapisan Cream (Susu, Pisang Kepok, Sari Kacang Hijau) -->
+                            <path d="M86 186C135 190 185 190 234 186" stroke="#E7D3B0" stroke-width="2" stroke-linecap="round"/>
+                            <path d="M97 142C139 145 181 145 223 142" stroke="#F3E2C3" stroke-width="2" stroke-linecap="round"/>
+
+                            <!-- Bulir Halus Sari Kacang Hijau & Pisang di Bagian Bawah (Bernuansa Krem Hangat) -->
+                            <circle cx="115" cy="212" r="3" fill="#D6C098" fill-opacity="0.7"/>
+                            <circle cx="148" cy="221" r="2.5" fill="#D6C098" fill-opacity="0.65"/>
+                            <circle cx="182" cy="215" r="3.5" fill="#D6C098" fill-opacity="0.7"/>
+                            <circle cx="206" cy="206" r="2.5" fill="#D6C098" fill-opacity="0.65"/>
+
+                            <!-- Saus Vla Susu Cream Lembut di Puncak Puding -->
+                            <path d="M105 98C108 89 117 84 127 84H193C203 84 212 89 215 98L219 112C213 121 204 120 199 110C194 101 185 103 180 116C175 127 165 127 160 114C155 101 145 101 140 113C135 123 125 122 120 111C115 101 108 107 104 114L105 98Z" fill="url(#creamVlaGrad)" stroke="#F3DFB9" stroke-width="1.2"/>
+
+                            <!-- Topping Potongan Pisang Kepok Bernuansa Cream -->
+                            <ellipse cx="146" cy="82" rx="17" ry="9" transform="rotate(-8 146 82)" fill="#FEF3C7" stroke="#E5C58B" stroke-width="2"/>
+                            <circle cx="143" cy="82" r="1.4" fill="#C49A5B"/>
+                            <circle cx="149" cy="81" r="1.4" fill="#C49A5B"/>
+
+                            <!-- Topping Kacang Hijau Rebus Lembut di Samping Pisang -->
+                            <ellipse cx="174" cy="80" rx="7" ry="5" transform="rotate(12 174 80)" fill="#E6D5B8" stroke="#C9B38C" stroke-width="1.5"/>
+                            <ellipse cx="185" cy="83" rx="6" ry="4.5" transform="rotate(-15 185 83)" fill="#DFCBA8" stroke="#C9B38C" stroke-width="1.5"/>
+                        </svg>
+
+                        <!-- Info Singkat Komposisi Bahan -->
+                        <div class="mt-3 text-center space-y-2.5">
+                            <p class="font-display font-bold text-base text-warmcocoa-900 dark:text-cream-50">
+                                Komposisi Bahan Utama
+                            </p>
+                            <div class="flex flex-wrap justify-center gap-2 text-xs font-semibold">
+                                <span class="px-3 py-1.5 rounded-full bg-cream-50 dark:bg-darkplum-900 text-warmcocoa-800 dark:text-cream-100 border border-cream-200 dark:border-amber-800/60">
+                                    🥛 Susu Bergizi
+                                </span>
+                                <span class="px-3 py-1.5 rounded-full bg-cream-100 dark:bg-amber-900/40 text-warmcocoa-800 dark:text-cream-100 border border-cream-200 dark:border-amber-800/60">
+                                    🍌 Pisang Kepok
+                                </span>
+                                <span class="px-3 py-1.5 rounded-full bg-cream-50 dark:bg-darkplum-900 text-warmcocoa-800 dark:text-cream-100 border border-cream-200 dark:border-amber-800/60">
+                                    🌱 Kacang Hijau
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= 3. SECTION TIGA KEUNGGULAN ================= -->
+    <section id="keunggulan" class="py-16 sm:py-24 bg-softpink-100/60 dark:bg-darkplum-900/60 transition-colors duration-300">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12 sm:mb-16 space-y-3">
+                <span class="text-xs font-bold uppercase tracking-widest text-softpink-700 dark:text-softpink-300">Kenapa Harus Puding Medisco Gen Z?</span>
+                <h2 class="font-display text-2xl sm:text-4xl font-bold text-warmbrown-900 dark:text-cream-50">
+                    3 Keunggulan Nutrisi dalam Setiap Suapan Lembut
+                </h2>
+                <p class="text-sm sm:text-base text-warmbrown-700 dark:text-cream-200/85">
+                    Diformulasikan khusus agar disukai lidah anak-anak hingga anak muda, sekaligus kaya manfaat gizi harian.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+                <!-- Keunggulan 1: Formula Susu Medisco -->
+                <div class="p-7 sm:p-8 rounded-3xl bg-cream-50 dark:bg-darkplum-800 border border-softpink-200/70 dark:border-softpink-900/50 shadow-sm hover:shadow-md transition-all">
+                    <div class="w-14 h-14 rounded-2xl bg-softpink-100 dark:bg-softpink-900/50 text-softpink-700 dark:text-softpink-300 flex items-center justify-center text-2xl mb-6 shadow-xs">
+                        🥛
+                    </div>
+                    <h3 class="font-display text-xl font-bold text-warmbrown-900 dark:text-cream-50 mb-3">
+                        Formula Susu Medisco Padat Gizi
+                    </h3>
+                    <p class="text-sm sm:text-base text-warmbrown-700 dark:text-cream-200/85 leading-relaxed">
+                        Menggunakan komposisi susu bernutrisi tinggi energi dan protein (adaptasi formula Medisco) yang membantu mengejar ketertinggalan berat badan anak kurang gizi dan mencegah risiko stunting.
+                    </p>
+                </div>
+
+                <!-- Keunggulan 2: Pisang Kepok -->
+                <div class="p-7 sm:p-8 rounded-3xl bg-cream-50 dark:bg-darkplum-800 border border-softpink-200/70 dark:border-softpink-900/50 shadow-sm hover:shadow-md transition-all">
+                    <div class="w-14 h-14 rounded-2xl bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300 flex items-center justify-center text-2xl mb-6 shadow-xs">
+                        🍌
+                    </div>
+                    <h3 class="font-display text-xl font-bold text-warmbrown-900 dark:text-cream-50 mb-3">
+                        Pisang Kepok Manis & Kaya Kalium
+                    </h3>
+                    <p class="text-sm sm:text-base text-warmbrown-700 dark:text-cream-200/85 leading-relaxed">
+                        Dipilih dari pisang kepok matang pohon yang menghasilkan rasa manis legit alami tanpa perlu banyak gula tambahan. Sumber karbohidrat kompleks dan kalium untuk energi aktivitas seharian.
+                    </p>
+                </div>
+
+                <!-- Keunggulan 3: Kacang Hijau -->
+                <div class="p-7 sm:p-8 rounded-3xl bg-cream-50 dark:bg-darkplum-800 border border-softpink-200/70 dark:border-softpink-900/50 shadow-sm hover:shadow-md transition-all">
+                    <div class="w-14 h-14 rounded-2xl bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 flex items-center justify-center text-2xl mb-6 shadow-xs">
+                        🌱
+                    </div>
+                    <h3 class="font-display text-xl font-bold text-warmbrown-900 dark:text-cream-50 mb-3">
+                        Kacang Hijau Tinggi Serat & Zat Besi
+                    </h3>
+                    <p class="text-sm sm:text-base text-warmbrown-700 dark:text-cream-200/85 leading-relaxed">
+                        Sari kacang hijau halus yang kaya serat pangan, protein nabati, asam folat, dan zat besi. Baik untuk melancarkan pencernaan si kecil dan bikin kenyang lebih lama bagi Gen Z yang sibuk.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= 4. SECTION 3 JENIS UKURAN & HARGA ================= -->
+    <section id="ukuran-harga" class="py-16 sm:py-24">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12 sm:mb-16 space-y-3">
+                <span class="text-xs font-bold uppercase tracking-widest text-softpink-700 dark:text-softpink-300">Pilihan Porsi Pas Buat Kamu</span>
+                <h2 class="font-display text-2xl sm:text-4xl font-bold text-warmbrown-900 dark:text-cream-50">
+                    3 Ukuran Wadah & Harga Terjangkau
+                </h2>
+                <p class="text-sm sm:text-base text-warmbrown-700 dark:text-cream-200/85">
+                    Pilih ukuran wadah yang sesuai untuk camilan si kecil, bekal kuliah/kerja, atau stok sehat keluarga di kulkas.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 items-stretch">
+                
+                <!-- Ukuran 1: Mini Cup -->
+                <div class="flex flex-col justify-between p-7 sm:p-8 rounded-3xl bg-cream-100/80 dark:bg-darkplum-800/80 border border-softpink-200 dark:border-softpink-900/50 transition-transform hover:-translate-y-1">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3.5 py-1 rounded-full bg-cream-50 dark:bg-darkplum-900 text-xs font-bold text-warmbrown-700 dark:text-cream-200">Porsi Si Kecil</span>
+                            <span class="text-xs font-semibold text-softpink-700 dark:text-softpink-300">100 ml</span>
+                        </div>
+                        
+                        <!-- Visual Cup Mini (Nuansa Cream Lembut) -->
+                        <div class="h-24 flex items-end justify-center my-3">
+                            <div class="w-16 h-14 rounded-b-2xl rounded-t-md bg-gradient-to-b from-cream-50 via-cream-100 to-cream-200 dark:from-amber-100/80 dark:via-amber-200/75 dark:to-amber-300/70 border-2 border-amber-300/80 flex items-center justify-center shadow-inner">
+                                <span class="text-xs font-bold text-warmcocoa-800">100ml</span>
+                            </div>
+                        </div>
+
+                        <h3 class="font-display text-2xl font-bold text-warmbrown-900 dark:text-cream-50 text-center">Mini Cup</h3>
+                        <p class="text-center font-display text-3xl font-bold text-softpink-700 dark:text-softpink-300 my-3">
+                            Rp 8.000
+                        </p>
+                        <p class="text-sm text-warmbrown-700 dark:text-cream-200/85 text-center leading-relaxed mb-6">
+                            Ukuran pas sekali habis untuk balita dan anak-anak sebagai selingan bergizi pagi atau sore hari.
+                        </p>
+                    </div>
+
+                    <button onclick="openOrderModal('Mini Cup')" class="w-full py-3.5 px-5 rounded-2xl bg-cream-50 hover:bg-softpink-200 dark:bg-darkplum-900 dark:hover:bg-softpink-900/60 text-softpink-900 dark:text-softpink-200 font-bold text-sm border border-softpink-200 dark:border-softpink-800 transition-colors">
+                        Pilih Mini Cup
+                    </button>
+                </div>
+
+                <!-- Ukuran 2: Reguler Cup (Best Seller) -->
+                <div class="flex flex-col justify-between p-7 sm:p-8 rounded-3xl bg-gradient-to-b from-softpink-100 to-cream-100 dark:from-darkplum-800 dark:to-darkplum-900 border-2 border-softpink-500 shadow-lg relative transition-transform hover:-translate-y-1">
+                    <!-- Badge Favorit -->
+                    <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-softpink-700 dark:bg-softpink-500 text-white text-xs font-bold tracking-wide shadow-sm">
+                        ⭐ PALING FAVORIT
+                    </div>
+
+                    <div>
+                        <div class="flex items-center justify-between mb-4 mt-1">
+                            <span class="px-3.5 py-1 rounded-full bg-cream-50 dark:bg-darkplum-950 text-xs font-bold text-softpink-900 dark:text-softpink-200">Porsi Gen Z</span>
+                            <span class="text-xs font-semibold text-softpink-700 dark:text-softpink-300">200 ml</span>
+                        </div>
+
+                        <!-- Visual Cup Reguler (Nuansa Cream Lembut) -->
+                        <div class="h-24 flex items-end justify-center my-3">
+                            <div class="w-20 h-20 rounded-b-2xl rounded-t-md bg-gradient-to-b from-cream-50 via-cream-100 to-cream-200 dark:from-amber-100/85 dark:via-amber-200/80 dark:to-amber-300/75 border-2 border-amber-400/80 flex items-center justify-center shadow-inner">
+                                <span class="text-xs font-bold text-warmcocoa-800">200ml</span>
+                            </div>
+                        </div>
+
+                        <h3 class="font-display text-2xl font-bold text-warmbrown-900 dark:text-cream-50 text-center">Reguler Cup</h3>
+                        <p class="text-center font-display text-3xl font-bold text-softpink-700 dark:text-softpink-300 my-3">
+                            Rp 15.000
+                        </p>
+                        <p class="text-sm text-warmbrown-700 dark:text-cream-200/85 text-center leading-relaxed mb-6">
+                            Porsi 2x lebih puas dengan ekstra saus vla susu Medisco. Cocok untuk pengganjal lapar saat nugas atau kerja!
+                        </p>
+                    </div>
+
+                    <button onclick="openOrderModal('Reguler Cup')" class="w-full py-3.5 px-5 rounded-2xl bg-softpink-700 hover:bg-softpink-900 dark:bg-softpink-500 dark:hover:bg-softpink-700 text-white font-bold text-sm shadow-md shadow-softpink-500/25 transition-colors">
+                        Pilih Reguler Cup
+                    </button>
+                </div>
+
+                <!-- Ukuran 3: Family Jar -->
+                <div class="flex flex-col justify-between p-7 sm:p-8 rounded-3xl bg-cream-100/80 dark:bg-darkplum-800/80 border border-softpink-200 dark:border-softpink-900/50 transition-transform hover:-translate-y-1">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3.5 py-1 rounded-full bg-cream-50 dark:bg-darkplum-900 text-xs font-bold text-warmbrown-700 dark:text-cream-200">Stok Keluarga</span>
+                            <span class="text-xs font-semibold text-softpink-700 dark:text-softpink-300">400 ml</span>
+                        </div>
+
+                        <!-- Visual Box Keluarga / Jar (Nuansa Cream Lembut) -->
+                        <div class="h-24 flex items-end justify-center my-3">
+                            <div class="w-24 h-24 rounded-2xl bg-gradient-to-b from-cream-50 via-cream-100 to-cream-200 dark:from-amber-100/80 dark:via-amber-200/75 dark:to-amber-300/70 border-2 border-amber-300/80 flex items-center justify-center shadow-inner relative">
+                                <div class="absolute -top-2 w-20 h-2.5 rounded-full bg-cream-200 border border-amber-300/80"></div>
+                                <span class="text-xs font-bold text-warmcocoa-800">450ml</span>
+                            </div>
+                        </div>
+
+                        <h3 class="font-display text-2xl font-bold text-warmbrown-900 dark:text-cream-50 text-center">Family Jar</h3>
+                        <p class="text-center font-display text-3xl font-bold text-softpink-700 dark:text-softpink-300 my-3">
+                            Rp 28.000
+                        </p>
+                        <p class="text-sm text-warmbrown-700 dark:text-cream-200/85 text-center leading-relaxed mb-6">
+                            Kemasan jar kaca/plastik food-grade tebal yang bisa ditutup rapat kembali. Hemat untuk dimakan bersama keluarga!
+                        </p>
+                    </div>
+
+                    <button onclick="openOrderModal('Family Jar')" class="w-full py-3.5 px-5 rounded-2xl bg-cream-50 hover:bg-softpink-200 dark:bg-darkplum-900 dark:hover:bg-softpink-900/60 text-softpink-900 dark:text-softpink-200 font-bold text-sm border border-softpink-200 dark:border-softpink-800 transition-colors">
+                        Pilih Family Jar
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= 5. SECTION DUA TESTIMONI CONTOH ================= -->
+    <section id="testimoni" class="py-16 sm:py-24 bg-softpink-100/60 dark:bg-darkplum-900/60 transition-colors duration-300">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12 sm:mb-14 space-y-3">
+                <span class="text-xs font-bold uppercase tracking-widest text-softpink-700 dark:text-softpink-300">Cerita Pelanggan Kami</span>
+                <h2 class="font-display text-2xl sm:text-4xl font-bold text-warmbrown-900 dark:text-cream-50">
+                    Disukai Bunda, Jadi Favorit Gen Z!
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+                <!-- Testimoni 1: Ibu Muda -->
+                <div class="p-7 sm:p-8 rounded-3xl bg-cream-50 dark:bg-darkplum-800 border border-softpink-200/70 dark:border-softpink-900/50 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-1 text-amber-400 text-lg mb-4">
+                            ★★★★★
+                        </div>
+                        <p class="text-warmbrown-800 dark:text-cream-100 text-base leading-relaxed italic mb-6">
+                            "Anakku sempat susah makan dan berat badannya di garis kuning posyandu. Pas dikenalin Puding Medisco Gen Z ukuran Mini Cup, dia langsung lahap banget karena lembut dan manis pisangnya pas. Alhamdulillah bulan ini BB-nya naik 600 gram!"
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-3.5 pt-4 border-t border-softpink-100 dark:border-softpink-900/40">
+                        <div class="w-12 h-12 rounded-full bg-softpink-200 dark:bg-softpink-800 flex items-center justify-center font-display font-bold text-softpink-900 dark:text-cream-50 text-lg">
+                            RA
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-sm text-warmbrown-900 dark:text-cream-50">Bunda Rina Amelia (27 th)</h4>
+                            <p class="text-xs text-warmbrown-700 dark:text-cream-200/75">Ibu Rumah Tangga • Pelanggan Mini Cup</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimoni 2: Mahasiswi Gen Z -->
+                <div class="p-7 sm:p-8 rounded-3xl bg-cream-50 dark:bg-darkplum-800 border border-softpink-200/70 dark:border-softpink-900/50 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-1 text-amber-400 text-lg mb-4">
+                            ★★★★★
+                        </div>
+                        <p class="text-warmbrown-800 dark:text-cream-100 text-base leading-relaxed italic mb-6">
+                            "Awalnya penasaran karena perpaduan susu, pisang kepok, sama kacang hijau. Ternyata rasanya creamy banget dan nggak bikin enek! Seratnya berasa, jadi ngenyangin banget buat sarapan cepat sebelum kelas pagi. Packaging-nya juga gemes!"
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-3.5 pt-4 border-t border-softpink-100 dark:border-softpink-900/40">
+                        <div class="w-12 h-12 rounded-full bg-amber-200 dark:bg-amber-800 flex items-center justify-center font-display font-bold text-amber-900 dark:text-cream-50 text-lg">
+                            ND
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-sm text-warmbrown-900 dark:text-cream-50">Nadia Dhea (21 th)</h4>
+                            <p class="text-xs text-warmbrown-700 dark:text-cream-200/75">Mahasiswi & Content Creator • Pelanggan Reguler Cup</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= 6. FOOTER ================= -->
+    <footer class="bg-cream-100 dark:bg-darkplum-950 border-t border-softpink-200/70 dark:border-softpink-900/40 pt-12 pb-8 transition-colors duration-300">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-softpink-200/60 dark:border-softpink-900/40">
+                <!-- Info Brand -->
+                <div class="space-y-3">
+                    <div class="flex items-center gap-2.5">
+                        <span class="font-display font-bold text-xl text-softpink-900 dark:text-softpink-200">Puding Medisco Gen Z</span>
+                    </div>
+                    <p class="text-sm text-warmbrown-700 dark:text-cream-200/80 leading-relaxed">
+                        UMKM kuliner sehat yang menghadirkan inovasi puding susu bernutrisi, pisang kepok, dan kacang hijau untuk generasi sehat bebas stunting.
+                    </p>
+                </div>
+
+                <!-- Navigasi Cepat -->
+                <div class="space-y-3">
+                    <h4 class="font-display font-bold text-base text-warmbrown-900 dark:text-cream-50">Menu Cepat</h4>
+                    <ul class="space-y-2 text-sm text-warmbrown-700 dark:text-cream-200/80">
+                        <li><a href="#keunggulan" class="hover:text-softpink-700 dark:hover:text-softpink-300 transition-colors">Kandungan Gizi & Manfaat</a></li>
+                        <li><a href="#ukuran-harga" class="hover:text-softpink-700 dark:hover:text-softpink-300 transition-colors">Daftar Ukuran & Harga</a></li>
+                        <li><a href="#testimoni" class="hover:text-softpink-700 dark:hover:text-softpink-300 transition-colors">Testimoni Pelanggan</a></li>
+                        <li><button onclick="openOrderModal('Reguler Cup')" class="hover:text-softpink-700 dark:hover:text-softpink-300 transition-colors">Simulasi Pemesanan</button></li>
+                    </ul>
+                </div>
+
+                <!-- Kontak UMKM -->
+                <div class="space-y-3">
+                    <h4 class="font-display font-bold text-base text-warmbrown-900 dark:text-cream-50">Hubungi Dapur Kami</h4>
+                    <ul class="space-y-2 text-sm text-warmbrown-700 dark:text-cream-200/80">
+                        <li>📍 Dapur Sehat UMKM, Jl. Melati No. 24, Jawa Timur</li>
+                        <li>📱 WhatsApp: 0812-3456-7890 (Simulasi)</li>
+                        <li>📸 Instagram: @pudingmedisco.genz</li>
+                        <li>⏰ Buka Setiap Hari: 08.00 – 20.00 WIB</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-6 text-center text-xs text-warmbrown-700/80 dark:text-cream-200/60">
+                &copy; 2026 Puding Medisco Gen Z. Dibuat dengan penuh kehangatan untuk mendukung gizi anak Indonesia.
+            </div>
+        </div>
+    </footer>
+
+    <!-- ================= MODAL FORMULIR SIMULASI PEMESANAN ================= -->
+    <div id="order-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-warmbrown-900/60 dark:bg-black/75 backdrop-blur-xs transition-opacity">
+        <div class="bg-cream-50 dark:bg-darkplum-900 border border-softpink-200 dark:border-softpink-800 rounded-[2rem] max-w-lg w-full max-h-[92vh] overflow-y-auto shadow-2xl p-6 sm:p-8 relative">
+            
+            <!-- Tombol Tutup Modal -->
+            <button onclick="closeOrderModal()" aria-label="Tutup Modal" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-softpink-100 hover:bg-softpink-200 dark:bg-darkplum-800 dark:hover:bg-softpink-900/60 text-softpink-900 dark:text-softpink-200 flex items-center justify-center transition-colors">
+                ✕
+            </button>
+
+            <!-- Tampilan Form Pemesanan -->
+            <div id="order-form-container">
+                <div class="mb-6">
+                    <span class="inline-block px-3 py-1 rounded-full bg-softpink-100 dark:bg-darkplum-800 text-softpink-700 dark:text-softpink-300 text-xs font-bold mb-2">
+                        Simulasi Pemesanan Online
+                    </span>
+                    <h3 class="font-display text-2xl font-bold text-warmbrown-900 dark:text-cream-50">
+                        Pesan Puding Medisco Gen Z
+                    </h3>
+                    <p class="text-xs sm:text-sm text-warmbrown-700 dark:text-cream-200/80 mt-1">
+                        Pilih ukuran wadah dan jumlah porsi favoritmu di bawah ini.
+                    </p>
+                </div>
+
+                <form id="order-form" onsubmit="handleOrderSubmit(event)" class="space-y-5">
+                    <!-- Pilih Ukuran Wadah (Interaktif) -->
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-warmbrown-800 dark:text-cream-200 mb-2.5">
+                            1. Pilih Size Wadah Puding
+                        </label>
+                        <div class="grid grid-cols-3 gap-2.5" id="size-selector">
+                            <button type="button" data-size="Mini Cup" data-price="8000" onclick="selectSize('Mini Cup', 8000)" class="size-btn p-3 rounded-2xl border-2 text-center transition-all">
+                                <span class="block font-display font-bold text-sm">Mini Cup</span>
+                                <span class="block text-[11px] opacity-80">100 ml</span>
+                                <span class="block text-xs font-bold mt-1 text-softpink-700 dark:text-softpink-300">Rp 8.000</span>
+                            </button>
+                            <button type="button" data-size="Reguler Cup" data-price="15000" onclick="selectSize('Reguler Cup', 15000)" class="size-btn p-3 rounded-2xl border-2 text-center transition-all">
+                                <span class="block font-display font-bold text-sm">Reguler</span>
+                                <span class="block text-[11px] opacity-80">200 ml</span>
+                                <span class="block text-xs font-bold mt-1 text-softpink-700 dark:text-softpink-300">Rp 15.000</span>
+                            </button>
+                            <button type="button" data-size="Family Jar" data-price="28000" onclick="selectSize('Family Jar', 28000)" class="size-btn p-3 rounded-2xl border-2 text-center transition-all">
+                                <span class="block font-display font-bold text-sm">Family Jar</span>
+                                <span class="block text-[11px] opacity-80">400 ml</span>
+                                <span class="block text-xs font-bold mt-1 text-softpink-700 dark:text-softpink-300">Rp 28.000</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Atur Jumlah Pesanan (Interaktif) -->
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-warmbrown-800 dark:text-cream-200 mb-2">
+                            2. Jumlah Pesanan
+                        </label>
+                        <div class="flex items-center justify-between p-3 rounded-2xl bg-cream-100 dark:bg-darkplum-800 border border-softpink-200 dark:border-softpink-900/50">
+                            <span class="text-sm font-medium text-warmbrown-800 dark:text-cream-100">Jumlah Wadah:</span>
+                            <div class="flex items-center gap-3">
+                                <button type="button" onclick="changeQty(-1)" class="w-9 h-9 rounded-xl bg-cream-50 hover:bg-softpink-200 dark:bg-darkplum-900 dark:hover:bg-softpink-900 text-softpink-900 dark:text-softpink-200 font-bold text-lg flex items-center justify-center shadow-xs transition-colors">
+                                    −
+                                </button>
+                                <span id="order-qty" class="font-display font-bold text-lg w-8 text-center">1</span>
+                                <button type="button" onclick="changeQty(1)" class="w-9 h-9 rounded-xl bg-softpink-700 hover:bg-softpink-900 dark:bg-softpink-500 text-white font-bold text-lg flex items-center justify-center shadow-xs transition-colors">
+                                    +
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Data Pemesan -->
+                    <div class="space-y-3">
+                        <label class="block text-xs font-bold uppercase tracking-wider text-warmbrown-800 dark:text-cream-200">
+                            3. Data Penerima
+                        </label>
+                        <div>
+                            <input type="text" id="customer-name" required placeholder="Nama Lengkap Pemesan (misal: Bunda Sinta / Dika)" class="w-full px-4 py-3 rounded-2xl bg-cream-100/70 dark:bg-darkplum-800 border border-softpink-200 dark:border-softpink-900/60 text-sm focus:outline-none focus:ring-2 focus:ring-softpink-500 placeholder:text-warmbrown-700/50 dark:placeholder:text-cream-200/40">
+                        </div>
+                        <div>
+                            <input type="tel" id="customer-phone" required placeholder="Nomor WhatsApp Aktif (misal: 0812xxxx)" class="w-full px-4 py-3 rounded-2xl bg-cream-100/70 dark:bg-darkplum-800 border border-softpink-200 dark:border-softpink-900/60 text-sm focus:outline-none focus:ring-2 focus:ring-softpink-500 placeholder:text-warmbrown-700/50 dark:placeholder:text-cream-200/40">
+                        </div>
+                        <div>
+                            <textarea id="customer-note" rows="2" placeholder="Catatan tambahan (misal: vla dipisah / alamat pengiriman)" class="w-full px-4 py-3 rounded-2xl bg-cream-100/70 dark:bg-darkplum-800 border border-softpink-200 dark:border-softpink-900/60 text-sm focus:outline-none focus:ring-2 focus:ring-softpink-500 placeholder:text-warmbrown-700/50 dark:placeholder:text-cream-200/40"></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Ringkasan Total Harga -->
+                    <div class="p-4 rounded-2xl bg-softpink-100/80 dark:bg-darkplum-800 border border-softpink-200 dark:border-softpink-800 flex items-center justify-between">
+                        <div>
+                            <span class="text-xs text-warmbrown-700 dark:text-cream-200/80 block">Total Estimasi Pembayaran</span>
+                            <span id="summary-detail" class="text-xs font-semibold text-softpink-900 dark:text-softpink-200">1x Reguler Cup</span>
+                        </div>
+                        <span id="order-total" class="font-display text-2xl font-bold text-softpink-700 dark:text-softpink-300">
+                            Rp 15.000
+                        </span>
+                    </div>
+
+                    <!-- Tombol Submit -->
+                    <button type="submit" class="w-full py-4 rounded-2xl bg-softpink-700 hover:bg-softpink-900 dark:bg-softpink-500 dark:hover:bg-softpink-700 text-white font-bold text-base shadow-lg shadow-softpink-500/25 transition-all active:scale-98">
+                        Kirim Pesanan Simulasi ✨
+                    </button>
+                </form>
+            </div>
+
+            <!-- Tampilan Sukses Setelah Submit -->
+            <div id="order-success-container" class="hidden text-center py-6 space-y-5">
+                <div class="w-20 h-20 rounded-full bg-emerald-100 dark:bg-emerald-900/40 text-emerald-600 dark:text-emerald-300 flex items-center justify-center text-4xl mx-auto shadow-sm">
+                    🎉
+                </div>
+                <div class="space-y-2">
+                    <h4 class="font-display text-2xl font-bold text-warmbrown-900 dark:text-cream-50">
+                        Pesanan Simulasi Diterima!
+                    </h4>
+                    <p class="text-sm text-warmbrown-700 dark:text-cream-200/85 max-w-sm mx-auto">
+                        Terima kasih, <strong id="success-name" class="text-softpink-700 dark:text-softpink-300"></strong>! Tim dapur Puding Medisco Gen Z siap menyiapkan camilan sehatmu.
+                    </p>
+                </div>
+
+                <div class="p-4 rounded-2xl bg-cream-100 dark:bg-darkplum-800 border border-softpink-200 dark:border-softpink-900/50 text-left text-sm space-y-1.5">
+                    <div class="flex justify-between">
+                        <span class="text-warmbrown-700 dark:text-cream-200/75">Pesanan:</span>
+                        <span id="success-item" class="font-bold"></span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-warmbrown-700 dark:text-cream-200/75">WhatsApp:</span>
+                        <span id="success-phone" class="font-semibold"></span>
+                    </div>
+                    <div class="flex justify-between pt-2 border-t border-softpink-200/60 dark:border-softpink-900/40">
+                        <span class="text-warmbrown-700 dark:text-cream-200/75">Total Bayar:</span>
+                        <span id="success-total" class="font-display font-bold text-softpink-700 dark:text-softpink-300 text-base"></span>
+                    </div>
+                </div>
+
+                <button onclick="resetAndCloseModal()" class="w-full py-3.5 rounded-2xl bg-softpink-700 hover:bg-softpink-900 dark:bg-softpink-500 text-white font-bold text-sm transition-colors">
+                    Selesai & Kembali ke Halaman
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ================= JAVASCRIPT INTERAKTIF ================= -->
+    <script>
+        // 1. LOGIKA MODE GELAP (DARK MODE)
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const darkIcon = document.getElementById('theme-toggle-dark-icon');
+        const lightIcon = document.getElementById('theme-toggle-light-icon');
+
+        // Cek preferensi awal
+        if (localStorage.getItem('color-theme') === 'dark' || (!('color-theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+            lightIcon.classList.remove('hidden');
+            darkIcon.classList.add('hidden');
+        } else {
+            document.documentElement.classList.remove('dark');
+            darkIcon.classList.remove('hidden');
+            lightIcon.classList.add('hidden');
+        }
+
+        themeToggleBtn.addEventListener('click', function() {
+            darkIcon.classList.toggle('hidden');
+            lightIcon.classList.toggle('hidden');
+
+            if (document.documentElement.classList.contains('dark')) {
+                document.documentElement.classList.remove('dark');
+                localStorage.setItem('color-theme', 'light');
+            } else {
+                document.documentElement.classList.add('dark');
+                localStorage.setItem('color-theme', 'dark');
+            }
+        });
+
+        // 2. LOGIKA HITUNG MUNDUR PROMO 2 HARI (48 JAM SEJAK HALAMAN DIBUKA)
+        const TWO_DAYS_IN_MS = 2 * 24 * 60 * 60 * 1000;
+        const promoEndTime = Date.now() + TWO_DAYS_IN_MS;
+
+        function updateCountdown() {
+            const now = Date.now();
+            const distance = promoEndTime - now;
+
+            if (distance <= 0) {
+                document.getElementById('cd-days').textContent = '00';
+                document.getElementById('cd-hours').textContent = '00';
+                document.getElementById('cd-minutes').textContent = '00';
+                document.getElementById('cd-seconds').textContent = '00';
+                return;
+            }
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById('cd-days').textContent = String(days).padStart(2, '0');
+            document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+            document.getElementById('cd-minutes').textContent = String(minutes).padStart(2, '0');
+            document.getElementById('cd-seconds').textContent = String(seconds).padStart(2, '0');
+        }
+
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+
+        // 3. LOGIKA MODAL SIMULASI PEMESANAN
+        let currentSize = 'Reguler Cup';
+        let currentPrice = 15000;
+        let currentQty = 1;
+
+        const priceMap = {
+            'Mini Cup': 8000,
+            'Reguler Cup': 15000,
+            'Family Jar': 28000
+        };
+
+        function formatRupiah(angka) {
+            return 'Rp ' + angka.toLocaleString('id-ID');
+        }
+
+        function openOrderModal(defaultSize = 'Reguler Cup') {
+            const modal = document.getElementById('order-modal');
+            document.getElementById('order-form-container').classList.remove('hidden');
+            document.getElementById('order-success-container').classList.add('hidden');
+            
+            selectSize(defaultSize, priceMap[defaultSize] || 15000);
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeOrderModal() {
+            const modal = document.getElementById('order-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        function selectSize(sizeName, price) {
+            currentSize = sizeName;
+            currentPrice = price;
+
+            // Perbarui tampilan tombol pilihan size
+            const buttons = document.querySelectorAll('.size-btn');
+            buttons.forEach(btn => {
+                if (btn.getAttribute('data-size') === sizeName) {
+                    btn.classList.add('border-softpink-600', 'bg-softpink-100', 'dark:bg-softpink-900/40', 'dark:border-softpink-400');
+                    btn.classList.remove('border-softpink-200', 'bg-cream-100/50', 'dark:border-softpink-900/40', 'dark:bg-darkplum-800');
+                } else {
+                    btn.classList.remove('border-softpink-600', 'bg-softpink-100', 'dark:bg-softpink-900/40', 'dark:border-softpink-400');
+                    btn.classList.add('border-softpink-200', 'bg-cream-100/50', 'dark:border-softpink-900/40', 'dark:bg-darkplum-800');
+                }
+            });
+
+            updateOrderSummary();
+        }
+
+        function changeQty(delta) {
+            const newQty = currentQty + delta;
+            if (newQty >= 1 && newQty <= 50) {
+                currentQty = newQty;
+                document.getElementById('order-qty').textContent = currentQty;
+                updateOrderSummary();
+            }
+        }
+
+        function updateOrderSummary() {
+            const total = currentPrice * currentQty;
+            document.getElementById('summary-detail').textContent = `${currentQty}x ${currentSize} (@ ${formatRupiah(currentPrice)})`;
+            document.getElementById('order-total').textContent = formatRupiah(total);
+        }
+
+        function handleOrderSubmit(e) {
+            e.preventDefault();
+            const name = document.getElementById('customer-name').value.trim();
+            const phone = document.getElementById('customer-phone').value.trim();
+            const total = currentPrice * currentQty;
+
+            document.getElementById('success-name').textContent = name;
+            document.getElementById('success-item').textContent = `${currentQty}x ${currentSize}`;
+            document.getElementById('success-phone').textContent = phone;
+            document.getElementById('success-total').textContent = formatRupiah(total);
+
+            document.getElementById('order-form-container').classList.add('hidden');
+            document.getElementById('order-success-container').classList.remove('hidden');
+        }
+
+        function resetAndCloseModal() {
+            document.getElementById('order-form').reset();
+            currentQty = 1;
+            document.getElementById('order-qty').textContent = '1';
+            closeOrderModal();
+        }
+
+        // Tutup modal saat klik area luar kotak modal
+        document.getElementById('order-modal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeOrderModal();
+            }
+        });
+    </script>
+</body>
+</html>
